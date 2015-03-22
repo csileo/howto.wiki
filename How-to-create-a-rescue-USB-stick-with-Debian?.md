@@ -1,3 +1,5 @@
+*Warning: this will permanently delete all data on the USB stick*
+
 I assume that the USB stick is named `/dev/sdf` (partition 1 is then `/dev/sdf1`).  
 In a shell, write:
 ```

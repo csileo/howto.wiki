@@ -5,4 +5,4 @@
 1. In the boot menu, select the USB flash drive
 
 You must see this screen:  
-![Wheezy live boot menu](https://raw.githubusercontent.com/csileo/howto/master/images/wheezy-live-boot-menu.png)
+![Wheezy live boot menu](https://raw.githubusercontent.com/csileo/howto/master/images/wheezy-live-boot-menu.png =160x)

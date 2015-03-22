@@ -10,8 +10,11 @@ I assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev/
 # Preparing the secondary hard disk (once)
 *For safety reasons, the following parameters are not the parameters I usually used for encryption.*
 ```
-dd if=/dev/urandom of=/dev/sdg1 bs=128M
+fdisk /dev/sdg
 cryptsetup -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdg1
-cryptsetup luksOpen /dev/sdg1 computer
+cryptsetup luksOpen /dev/sdg1 backup
+pv -tpreb /dev/zero | dd of=/dev/mapper/backup bs=128M
 ```
-To choose the fastest encryption, run a benchmark (see http://blog.wpkg.org/2009/04/23/cipher-benchmark-for-dm-crypt-luks/).
+To choose the fastest encryption, run a benchmark (see [this blog](http://blog.wpkg.org/2009/04/23/cipher-benchmark-for-dm-crypt-luks/)).
+
+# 

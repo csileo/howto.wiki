@@ -7,7 +7,7 @@
 1. Start a terminal.
 
 ## If you don't have a mouse
-`<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F1</kbd>`
+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F1</kbd>
 
 ## If you don't have a QWERTY keyboard
 For instance if you have a french AZERTY keyboard, write in a shell:

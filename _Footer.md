@@ -1,2 +1,2 @@
 Copyright (C) Cedric SILEO  
-[Licence: GPL v3](../blob/master/LICENSE.md)
+[Licence: GPL v3](http://www.gnu.org/licenses/)

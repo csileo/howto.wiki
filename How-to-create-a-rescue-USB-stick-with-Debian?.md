@@ -7,5 +7,3 @@ sync
 rm -f debian-live-7.8.0-amd64-gnome-desktop.iso
 rm -f debian-live-7.8.0-amd64-gnome-desktop.iso.torrent
 ```
-Copyright (C) Cedric SILEO  
-[Licence: GPL v3](../blob/master/LICENSE.md)

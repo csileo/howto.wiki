@@ -8,7 +8,7 @@ I assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev/
 [See here to boot in rescue mode with an USB flash drive.](https://github.com/csileo/howto/wiki/Booting-in-rescue-mode-under-Linux-Debian-Wheezy)
 
 # Preparing the secondary hard disk (once)
-*For safety reasons, the following parameters are not the parameters I usually used.*
+*For safety reasons, the following parameters are not the parameters I usually used for encryption.*
 ```
 dd if=/dev/urandom of=/dev/sdg1 bs=128M
 cryptsetup -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdg1

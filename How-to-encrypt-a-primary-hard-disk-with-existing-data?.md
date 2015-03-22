@@ -1,5 +1,5 @@
 # Rescue boot
-1. Insert a bootable USB flash drive ([see here to create a bootable USB flash drive](http://github.com/csileo/howto/wiki/How-to-create-a-rescue-bootable-USB-flash-drive-under-Debian%3F))
+1. Insert a bootable USB flash drive ([see here to create a bootable USB flash drive](https://github.com/csileo/howto/wiki/Create-a-rescue-bootable-USB-flash-drive-under-Linux-Debian-Wheezy))
 1. Boot
 1. In the boot menu, select the USB flash drive  
 You must see this screen:  

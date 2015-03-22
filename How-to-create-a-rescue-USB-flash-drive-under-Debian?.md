@@ -1,4 +1,4 @@
-*Warning: this will permanently delete all data on the USB flash drive*
+*Warning: this will permanently delete all data on the USB flash drive.*
 
 I assume that the USB flash drive is named `/dev/sdf` (partition 1 is then `/dev/sdf1`).  
 In a shell, write:

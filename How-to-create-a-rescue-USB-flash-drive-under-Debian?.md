@@ -1,6 +1,6 @@
-*Warning: this will permanently delete all data on the USB stick*
+*Warning: this will permanently delete all data on the USB flash drive*
 
-I assume that the USB stick is named `/dev/sdf` (partition 1 is then `/dev/sdf1`).  
+I assume that the USB flash drive is named `/dev/sdf` (partition 1 is then `/dev/sdf1`).  
 In a shell, write:
 ```
 transmission-cli -w /tmp http://cdimage.debian.org/debian-cd/7.8.0-live/amd64/bt-hybrid/debian-live-7.8.0-amd64-gnome-desktop.iso.torrent > /dev/null 2>&1 &

@@ -21,14 +21,17 @@ To choose the fastest encryption, run a benchmark (see [this blog](http://blog.w
 
 # Transferring data to the secondary hard disk
 
+```
 mkdir /mnt/sdf
 mkdir /mnt/sdg
 mount /dev/sdf1 /mnt/sdf
 mount /dev/mapper/backup /mnt/sdg
 rsync -avixHAXSD --delete /mnt/sdf/ /mnt/sdg/
+```
 
 # Converting the primary hard disk
 
+```
 umount /mnt/sdf
 fdisk /dev/sdf
 \# 2 partitions :
@@ -42,15 +45,19 @@ cryptsetup -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdf2
 cryptsetup luksOpen /dev/sdf2 computer
 pv -tpreb /dev/zero | dd of=/dev/mapper/computer bs=128M
 mkfs.ext4 -L computer /dev/mapper/computer
+```
 
 # Transferring data back to the primary hard disk
 
+```
 mount /dev/mapper/computer /mnt/sdf
 mount /dev/sdf1 /mnt/sdf/boot
 rsync -avixHAXSD --delete /dev/sdg/ /mnt/sdf/
+```
 
 # Updating the hard disk boot
 
+```
 cd /mnt/sdf
 mount --bind /dev dev
 mount --bind /dev/pts dev/pts
@@ -84,9 +91,11 @@ grub-install /dev/sda
 
 exit
 reboot
+```
 
 
 # Allowing password via SSH at boot time
+```
 apt-get install dropbear busybox
 
 mkdir -p /etc/initramfs-tools/root/.ssh/
@@ -126,4 +135,5 @@ reboot
 
 update-rc.d dropbear remove
 update-rc.d busybox remove
+```
 

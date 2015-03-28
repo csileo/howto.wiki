@@ -19,7 +19,7 @@ mkfs.ext4 -L backup /dev/mapper/backup
 ```
 To choose the fastest encryption, run a benchmark (see [this blog](http://blog.wpkg.org/2009/04/23/cipher-benchmark-for-dm-crypt-luks/)).
 
-# Transferring data to the secondary hard disk
+# Transferring the data to the secondary hard disk
 
 ```
 mkdir /mnt/sdf /mnt/sdg
@@ -46,7 +46,7 @@ pv -tpreb /dev/zero | dd of=/dev/mapper/computer bs=128M
 mkfs.ext4 -L computer /dev/mapper/computer
 ```
 
-# Transferring data back to the primary hard disk
+# Transferring the data back to the primary hard disk
 
 ```
 mount /dev/mapper/computer /mnt/sdf

@@ -86,7 +86,7 @@ hid_generic
 \# update-initramfs is disabled on live cd
 update-initramfs.orig.initramfs-tools -u
 update-grub
-grub-install /dev/sda
+grub-install /dev/sdf
 
 exit
 reboot
@@ -126,7 +126,7 @@ cp -f /etc/dropbear/dropbear_* /etc/initramfs-tools/etc/dropbear/
 \# update-initramfs is disabled on live cd
 update-initramfs.orig.initramfs-tools -u
 update-grub
-grub-install /dev/sda
+grub-install /dev/sdf
 
 exit
 reboot

@@ -28,7 +28,7 @@ mount /dev/mapper/backup /mnt/sdg
 rsync -avixHAXSD --delete /mnt/sdf/ /mnt/sdg/
 ```
 
-# Converting the primary hard disk
+# Encrypting the primary hard disk
 
 ```
 umount /mnt/sdf

@@ -22,8 +22,7 @@ To choose the fastest encryption, run a benchmark (see [this blog](http://blog.w
 # Transferring data to the secondary hard disk
 
 ```
-mkdir /mnt/sdf
-mkdir /mnt/sdg
+mkdir /mnt/sdf /mnt/sdg
 mount /dev/sdf1 /mnt/sdf
 mount /dev/mapper/backup /mnt/sdg
 rsync -avixHAXSD --delete /mnt/sdf/ /mnt/sdg/

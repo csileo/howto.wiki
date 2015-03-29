@@ -53,7 +53,7 @@ rsync -avixHAXSD --delete /dev/sdg/ /mnt/sdf/
 ```
 
 # Updating the boot
-*On Debian Live CD, `update-initramfs` is disabled but you can acccess this command with `update-initramfs.orig.initramfs-tools`*
+*On Debian Live CD, `update-initramfs` is disabled but you can acccess this command with `update-initramfs.orig.initramfs-tools`.*
 
 ```
 cd /mnt/sdf
@@ -89,7 +89,7 @@ reboot
 ```
 
 # Entering the encryption password over SSH
-For more information about the boot script launched in dropbear, see [this page](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/)  
+For more information about the boot script launched in dropbear, see [this page](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/).
 
 ```
 apt-get install -y --force-yes dropbear busybox

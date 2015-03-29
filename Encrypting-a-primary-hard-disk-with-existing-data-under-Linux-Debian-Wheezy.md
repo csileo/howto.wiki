@@ -52,7 +52,7 @@ mount /dev/sdf1 /mnt/sdf/boot
 rsync -avixHAXSD --delete /dev/sdg/ /mnt/sdf/
 ```
 
-# Updating the hard disk boot
+# Updating the boot
 *On Debian Live CD, `update-initramfs` is disabled but you can acccess this command with `update-initramfs.orig.initramfs-tools`*
 
 ```
@@ -89,6 +89,8 @@ reboot
 ```
 
 # Allowing password via SSH at boot time
+Thanks to https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/
+
 ```
 apt-get install dropbear busybox
 
@@ -109,7 +111,7 @@ cp /usr/share/initramfs-tools/dropbear.original /usr/share/initramfs-tools/scrip
 sed -i 's@^/sbin/dropbear@/sbin/dropbear -p NEW_PORT@g' /usr/share/initramfs-tools/scripts/init-premount/dropbear
 
 cd /etc/initramfs-tools/hooks
-# Thanks to https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/
+
 wget --no-check-certificate https://projectgus.com/files/headless_cryptroot/mount_cryptroot
 chmod u+x,g+x,o-r /etc/initramfs-tools/hooks/mount_cryptroot
 /usr/lib/dropbear/dropbearconvert openssh dropbear /etc/ssh/ssh_host_rsa_key /etc/dropbear/dropbear_rsa_host_key

@@ -103,7 +103,8 @@ chown root:root /etc/initramfs-tools/root/.ssh/authorized_keys
 sed -i 's/NO_START=1/NO_START=0/g' /etc/default/dropbear
 
 # add "pre-up ip addr flush dev eth0" in /etc/network/interfaces
-echo "export IP=`ifconfig | awk '/inet addr/{print substr($2,6)}' | grep ^192`::192.168.1.1:255.255.255.0:`hostname`:eth0" > /etc/initramfs-tools/conf.d/network_config
+echo "export IP=`ifconfig | awk '/inet addr/{print substr($2,6)}'\
+| grep ^192`::192.168.1.1:255.255.255.0:`hostname`:eth0" > /etc/initramfs-tools/conf.d/network_config
 
 dpkg-divert --rename --divert /usr/share/initramfs-tools/dropbear.original /usr/share/initramfs-tools/scripts/init-premount/dropbear
 cp /usr/share/initramfs-tools/dropbear.original /usr/share/initramfs-tools/scripts/init-premount/dropbear

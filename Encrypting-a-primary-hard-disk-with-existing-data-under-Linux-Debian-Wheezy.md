@@ -7,7 +7,7 @@ We assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev
 # Booting in rescue mode
 [See here to boot in rescue mode with an USB flash drive.](https://github.com/csileo/howto/wiki/Booting-in-rescue-mode-under-Linux-Debian-Wheezy)
 
-# Preparing the second hard disk (once)
+# Preparing the second hard disk
 ```
 (echo o; echo n; echo p; echo 1; echo; echo; echo w) | fdisk /dev/sdg
 cryptsetup --batch-mode -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdg1
@@ -17,7 +17,7 @@ mkfs.ext4 -L backup /dev/mapper/backup
 ```
 To choose the fastest encryption, run a benchmark (see [this blog](http://blog.wpkg.org/2009/04/23/cipher-benchmark-for-dm-crypt-luks/)).
 
-# Transferring the data to the second hard disk
+# Backing up the data
 
 ```
 mkdir /mnt/sdf /mnt/sdg
@@ -44,7 +44,7 @@ pv -tpreb /dev/zero | dd of=/dev/mapper/computer bs=128M
 mkfs.ext4 -L computer /dev/mapper/computer
 ```
 
-# Transferring the data back to the primary hard disk
+# Copying the data to the primary HDD
 
 ```
 mount /dev/mapper/computer /mnt/sdf
@@ -88,7 +88,7 @@ exit
 reboot
 ```
 
-# Entering the encryption password over SSH
+# Entering the password over SSH
 The idea here is to have exactly the same SSH server in terms of network configuration, authorization and fingerprints. For this purpose, we set the same ip address, the same SSH port, and we convert the RSA/DSA key of OpenSSH in the DropBear format (with the command `/usr/lib/dropbear/dropbearconvert`).  
 For more information about the boot script launched in dropbear, see [this page](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/).
 

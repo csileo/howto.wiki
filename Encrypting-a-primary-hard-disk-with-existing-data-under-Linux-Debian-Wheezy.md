@@ -11,8 +11,7 @@ I assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev/
 *For safety reasons, the following parameters are not the parameters I usually use for encryption.*
 ```
 (echo o; echo n; echo p; echo 1; echo; echo; echo w) | fdisk /dev/sdg
-\# For the following, remember to write YES in uppercase
-cryptsetup -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdg1
+cryptsetup --batch-mode -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdg1
 cryptsetup luksOpen /dev/sdg1 backup
 pv -tpreb /dev/zero | dd of=/dev/mapper/backup bs=128M
 mkfs.ext4 -L backup /dev/mapper/backup
@@ -32,15 +31,14 @@ rsync -avixHAXSD --delete /mnt/sdf/ /mnt/sdg/
 
 ```
 umount /mnt/sdf
-\# The following command will create 2 partitions :
+# The following command will create 2 partitions :
 \# primary 1 = 256M, linux, bootable (for boot)
 \# primary 2 = 40G, linux (encrypted, for system)
 (echo o ; echo n ; echo p ; echo 1 ; echo ; echo +256M ; echo n ; echo p ; echo 2 ; echo ; echo +40G ; echo a ; echo 1 ; echo w) | fdisk /dev/sdf
 \# if unencrypted data before :
 dd if=/dev/urandom of=/dev/sdf1 bs=128M
 mkfs.ext2 -L boot /dev/sdf1
-\# For the following, remember to write YES in uppercase
-cryptsetup -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdf2
+cryptsetup --batch-mode -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdf2
 cryptsetup luksOpen /dev/sdf2 computer
 pv -tpreb /dev/zero | dd of=/dev/mapper/computer bs=128M
 mkfs.ext4 -L computer /dev/mapper/computer

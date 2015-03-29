@@ -1,6 +1,6 @@
 # Preambule
 You need a second hard disk to do the following.  
-I assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev/sdf1) and the second hard disk is named /dev/sdg (partition 1 is then /dev/sdg1).
+We assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev/sdf1) and the second hard disk is named /dev/sdg (partition 1 is then /dev/sdg1).
 
 *Warning: this will permanently delete all the partitions on the primary disk and all the partitions+data on the second hard disk.*
 
@@ -88,11 +88,11 @@ exit
 reboot
 ```
 
-# Allowing password via SSH at boot time
-Thanks to https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/
+# Getting encryption password over SSH
+For more information about the boot script launched in dropbear, see [this page](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/)  
 
 ```
-apt-get install dropbear busybox
+apt-get install -y --force-yes dropbear busybox
 
 mkdir -p /etc/initramfs-tools/root/.ssh/
 chmod g-rx,o-rx /etc/initramfs-tools/root/
@@ -102,13 +102,12 @@ chown root:root /etc/initramfs-tools/root/.ssh/authorized_keys
 sed -i 's/NO_START=1/NO_START=0/g' /etc/default/dropbear
 
 # add "pre-up ip addr flush dev eth0" in /etc/network/interfaces
-# replace xxx par ip
-echo "export IP=192.168.1.xxx::192.168.1.1:255.255.255.0:`hostname`:eth0" > /etc/initramfs-tools/conf.d/network_config
+echo "export IP=`ifconfig | awk '/inet addr/{print substr($2,6)}' | grep ^192`::192.168.1.1:255.255.255.0:`hostname`:eth0" > /etc/initramfs-tools/conf.d/network_config
 
 dpkg-divert --rename --divert /usr/share/initramfs-tools/dropbear.original /usr/share/initramfs-tools/scripts/init-premount/dropbear
 cp /usr/share/initramfs-tools/dropbear.original /usr/share/initramfs-tools/scripts/init-premount/dropbear
 
-sed -i 's@^/sbin/dropbear@/sbin/dropbear -p NEW_PORT@g' /usr/share/initramfs-tools/scripts/init-premount/dropbear
+sed -i "s@^/sbin/dropbear@/sbin/dropbear -p `cat /etc/ssh/sshd_config | grep '^Port' | cut -d ' ' -f2`@g" /usr/share/initramfs-tools/scripts/init-premount/dropbear
 
 cd /etc/initramfs-tools/hooks
 
@@ -120,14 +119,12 @@ chmod u+x,g+x,o-r /etc/initramfs-tools/hooks/mount_cryptroot
 mkdir -p /etc/initramfs-tools/etc/dropbear/
 cp -f /etc/dropbear/dropbear_* /etc/initramfs-tools/etc/dropbear/
 
-# update-initramfs is disabled on live cd
 update-initramfs.orig.initramfs-tools -u
 update-grub
 grub-install /dev/sdf
 
 exit
 reboot
-
 
 update-rc.d dropbear remove
 update-rc.d busybox remove

@@ -32,10 +32,10 @@ rsync -avixHAXSD --delete /mnt/sdf/ /mnt/sdg/
 
 ```
 umount /mnt/sdf
-fdisk /dev/sdf
-\# 2 partitions :
+\# The following command will create 2 partitions :
 \# primary 1 = 256M, linux, bootable (for boot)
 \# primary 2 = 40G, linux (encrypted, for system)
+(echo o ; echo n ; echo p ; echo 1 ; echo ; echo +256M ; echo n ; echo p ; echo 2 ; echo ; echo +40G ; echo a ; echo 1 ; echo w) | fdisk /dev/sdf
 \# if unencrypted data before :
 dd if=/dev/urandom of=/dev/sdf1 bs=128M
 mkfs.ext2 -L boot /dev/sdf1
@@ -135,4 +135,3 @@ reboot
 update-rc.d dropbear remove
 update-rc.d busybox remove
 ```
-

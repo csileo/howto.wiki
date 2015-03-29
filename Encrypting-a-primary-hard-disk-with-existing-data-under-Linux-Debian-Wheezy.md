@@ -28,7 +28,7 @@ rsync -avixHAXSD --delete /mnt/sdf/ /mnt/sdg/
 
 # Encrypting the primary hard disk
 
-The following command will create 2 partitions :
+The following commands will create 2 partitions :
 - primary 1 = 256M, linux, bootable (for boot)
 - primary 2 = 40G, linux (encrypted, for system)
 If the data was unencrypted before, we apply `dd` after `fdisk`

@@ -89,8 +89,8 @@ reboot
 ```
 
 # Entering the encryption password over SSH
-For more information about the boot script launched in dropbear, see [this page](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/).  
-The idea here is to have exactly the same SSH server in terms of network configuration, authorization, fingerprints. For this purpose, we set the same ip address, the same SSH port, and we convert the RSA/DSA key of OpenSSH in the DropBear format (with the command `/usr/lib/dropbear/dropbearconvert`).
+The idea here is to have exactly the same SSH server in terms of network configuration, authorization and fingerprints. For this purpose, we set the same ip address, the same SSH port, and we convert the RSA/DSA key of OpenSSH in the DropBear format (with the command `/usr/lib/dropbear/dropbearconvert`).  
+For more information about the boot script launched in dropbear, see [this page](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/).
 
 ```
 apt-get install -y --force-yes dropbear busybox

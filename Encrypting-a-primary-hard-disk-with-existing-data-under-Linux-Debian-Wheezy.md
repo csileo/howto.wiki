@@ -88,7 +88,7 @@ exit
 reboot
 ```
 
-# Getting encryption password over SSH
+# Entering the encryption password over SSH
 For more information about the boot script launched in dropbear, see [this page](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/)  
 
 ```

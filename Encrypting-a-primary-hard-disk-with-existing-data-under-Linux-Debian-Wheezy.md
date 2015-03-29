@@ -67,7 +67,7 @@ mv /etc/fstab /etc/fstab.bak
 echo "/dev/mapper/computer	/	ext4	noatime,relatime,barrier=0,commit=100,errors=remount-ro	0	2
 UUID=`blkid -s UUID -o value /dev/sdf1`	/boot	ext2	defaults	0	1" > /etc/fstab
 mv /etc/crypttab /etc/crypttab.bak
-echo "computer UUID=ca108ce0-f5c4-418c-bfc6-5bd623cb5e51	none	luks" > /etc/crypttab
+echo "computer UUID=`blkid -s UUID -o value /dev/sdf2`	none	luks" > /etc/crypttab
 
 echo "ehci_pci
 usbcore
@@ -87,7 +87,6 @@ grub-install /dev/sdf
 exit
 reboot
 ```
-
 
 # Allowing password via SSH at boot time
 ```

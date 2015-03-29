@@ -129,8 +129,10 @@ cd /etc/initramfs-tools/hooks
 wget --no-check-certificate \
 https://projectgus.com/files/headless_cryptroot/mount_cryptroot
 chmod u+x,g+x,o-r /etc/initramfs-tools/hooks/mount_cryptroot
-/usr/lib/dropbear/dropbearconvert openssh dropbear /etc/ssh/ssh_host_rsa_key /etc/dropbear/dropbear_rsa_host_key
-/usr/lib/dropbear/dropbearconvert openssh dropbear /etc/ssh/ssh_host_dsa_key /etc/dropbear/dropbear_dss_host_key
+/usr/lib/dropbear/dropbearconvert openssh dropbear \
+/etc/ssh/ssh_host_rsa_key /etc/dropbear/dropbear_rsa_host_key
+/usr/lib/dropbear/dropbearconvert openssh dropbear \
+/etc/ssh/ssh_host_dsa_key /etc/dropbear/dropbear_dss_host_key
 
 mkdir -p /etc/initramfs-tools/etc/dropbear/
 cp -f /etc/dropbear/dropbear_* /etc/initramfs-tools/etc/dropbear/

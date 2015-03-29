@@ -29,13 +29,14 @@ rsync -avixHAXSD --delete /mnt/sdf/ /mnt/sdg/
 
 # Encrypting the primary hard disk
 
+The following command will create 2 partitions :
+- primary 1 = 256M, linux, bootable (for boot)
+- primary 2 = 40G, linux (encrypted, for system)
+If the data was unencrypted before, we apply `dd` after `fdisk`
+
 ```
 umount /mnt/sdf
-# The following command will create 2 partitions :
-\# primary 1 = 256M, linux, bootable (for boot)
-\# primary 2 = 40G, linux (encrypted, for system)
 (echo o ; echo n ; echo p ; echo 1 ; echo ; echo +256M ; echo n ; echo p ; echo 2 ; echo ; echo +40G ; echo a ; echo 1 ; echo w) | fdisk /dev/sdf
-\# if unencrypted data before :
 dd if=/dev/urandom of=/dev/sdf1 bs=128M
 mkfs.ext2 -L boot /dev/sdf1
 cryptsetup --batch-mode -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdf2
@@ -62,14 +63,14 @@ mount --bind /sys sys
 mount --bind /proc proc
 chroot .
 
-\# add correct fstab :
-\#/dev/mapper/computer /               ext4    noatime,relatime,barrier=0,commit=100,errors=remount-ro 0       2
-\#UUID=695dabff-4d46-487c-b135-601ace6d973e       /boot   ext2    defaults        0       1
-\# add correct crypttab
+# add correct fstab :
+#/dev/mapper/computer /               ext4    noatime,relatime,barrier=0,commit=100,errors=remount-ro 0       2
+#UUID=695dabff-4d46-487c-b135-601ace6d973e       /boot   ext2    defaults        0       1
+# add correct crypttab
 computer UUID=ca108ce0-f5c4-418c-bfc6-5bd623cb5e51      none    luks
-\#computer UUID=ca108ce0-f5c4-418c-bfc6-5bd623cb5e52      /root/keyfile    luks
+#computer UUID=ca108ce0-f5c4-418c-bfc6-5bd623cb5e52      /root/keyfile    luks
 
-\#ADD to /etc/initramfs-tools/modules
+#ADD to /etc/initramfs-tools/modules
 
 ehci_pci
 usbcore
@@ -81,7 +82,7 @@ ohci_hcd
 usbhid
 hid_generic
 
-\# update-initramfs is disabled on live cd
+# update-initramfs is disabled on live cd
 update-initramfs.orig.initramfs-tools -u
 update-grub
 grub-install /dev/sdf
@@ -102,8 +103,8 @@ cp ~/.ssh/authorized_keys /etc/initramfs-tools/root/.ssh/
 chown root:root /etc/initramfs-tools/root/.ssh/authorized_keys
 sed -i 's/NO_START=1/NO_START=0/g' /etc/default/dropbear
 
-\# add "pre-up ip addr flush dev eth0" in /etc/network/interfaces
-\# replace xxx par ip
+# add "pre-up ip addr flush dev eth0" in /etc/network/interfaces
+# replace xxx par ip
 echo "export IP=192.168.1.xxx::192.168.1.1:255.255.255.0:`hostname`:eth0" > /etc/initramfs-tools/conf.d/network_config
 
 dpkg-divert --rename --divert /usr/share/initramfs-tools/dropbear.original /usr/share/initramfs-tools/scripts/init-premount/dropbear
@@ -112,7 +113,7 @@ cp /usr/share/initramfs-tools/dropbear.original /usr/share/initramfs-tools/scrip
 sed -i 's@^/sbin/dropbear@/sbin/dropbear -p NEW_PORT@g' /usr/share/initramfs-tools/scripts/init-premount/dropbear
 
 cd /etc/initramfs-tools/hooks
-\# Thanks to https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/
+# Thanks to https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/
 wget --no-check-certificate https://projectgus.com/files/headless_cryptroot/mount_cryptroot
 chmod u+x,g+x,o-r /etc/initramfs-tools/hooks/mount_cryptroot
 /usr/lib/dropbear/dropbearconvert openssh dropbear /etc/ssh/ssh_host_rsa_key /etc/dropbear/dropbear_rsa_host_key
@@ -121,7 +122,7 @@ chmod u+x,g+x,o-r /etc/initramfs-tools/hooks/mount_cryptroot
 mkdir -p /etc/initramfs-tools/etc/dropbear/
 cp -f /etc/dropbear/dropbear_* /etc/initramfs-tools/etc/dropbear/
 
-\# update-initramfs is disabled on live cd
+# update-initramfs is disabled on live cd
 update-initramfs.orig.initramfs-tools -u
 update-grub
 grub-install /dev/sdf

@@ -1,13 +1,13 @@
 # Preambule
 You need a second hard disk to do the following.  
-I assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev/sdf1) and the secondary hard disk is named /dev/sdg (partition 1 is then /dev/sdg1).
+I assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev/sdf1) and the second hard disk is named /dev/sdg (partition 1 is then /dev/sdg1).
 
 *Warning: this will permanently delete all the partitions on the primary disk and all the partitions+data on the second hard disk.*
 
 # Booting in rescue mode
 [See here to boot in rescue mode with an USB flash drive.](https://github.com/csileo/howto/wiki/Booting-in-rescue-mode-under-Linux-Debian-Wheezy)
 
-# Preparing the secondary hard disk (once)
+# Preparing the second hard disk (once)
 ```
 (echo o; echo n; echo p; echo 1; echo; echo; echo w) | fdisk /dev/sdg
 cryptsetup --batch-mode -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdg1
@@ -17,7 +17,7 @@ mkfs.ext4 -L backup /dev/mapper/backup
 ```
 To choose the fastest encryption, run a benchmark (see [this blog](http://blog.wpkg.org/2009/04/23/cipher-benchmark-for-dm-crypt-luks/)).
 
-# Transferring the data to the secondary hard disk
+# Transferring the data to the second hard disk
 
 ```
 mkdir /mnt/sdf /mnt/sdg
@@ -53,6 +53,7 @@ rsync -avixHAXSD --delete /dev/sdg/ /mnt/sdf/
 ```
 
 # Updating the hard disk boot
+* On Debian Live CD, `update-initramfs` is disabled but you can acccess this command with `update-initramfs.orig.initramfs-tools`*
 
 ```
 cd /mnt/sdf
@@ -62,16 +63,13 @@ mount --bind /sys sys
 mount --bind /proc proc
 chroot .
 
-# add correct fstab :
-#/dev/mapper/computer /               ext4    noatime,relatime,barrier=0,commit=100,errors=remount-ro 0       2
-#UUID=695dabff-4d46-487c-b135-601ace6d973e       /boot   ext2    defaults        0       1
-# add correct crypttab
-computer UUID=ca108ce0-f5c4-418c-bfc6-5bd623cb5e51      none    luks
-#computer UUID=ca108ce0-f5c4-418c-bfc6-5bd623cb5e52      /root/keyfile    luks
+mv /etc/fstab /etc/fstab.bak
+echo "/dev/mapper/computer	/	ext4	noatime,relatime,barrier=0,commit=100,errors=remount-ro	0	2
+UUID=`blkid -s UUID -o value /dev/sdf1`	/boot	ext2	defaults	0	1" > /etc/fstab
+mv /etc/crypttab /etc/crypttab.bak
+echo "computer UUID=ca108ce0-f5c4-418c-bfc6-5bd623cb5e51	none	luks" > /etc/crypttab
 
-#ADD to /etc/initramfs-tools/modules
-
-ehci_pci
+echo "ehci_pci
 usbcore
 usb_common
 xhci_hcd
@@ -80,8 +78,8 @@ ehci_hcd
 ohci_hcd
 usbhid
 hid_generic
+" >> /etc/initramfs-tools/modules
 
-# update-initramfs is disabled on live cd
 update-initramfs.orig.initramfs-tools -u
 update-grub
 grub-install /dev/sdf

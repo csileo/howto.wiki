@@ -53,7 +53,7 @@ rsync -avixHAXSD --delete /dev/sdg/ /mnt/sdf/
 ```
 
 # Updating the hard disk boot
-* On Debian Live CD, `update-initramfs` is disabled but you can acccess this command with `update-initramfs.orig.initramfs-tools`*
+*On Debian Live CD, `update-initramfs` is disabled but you can acccess this command with `update-initramfs.orig.initramfs-tools`*
 
 ```
 cd /mnt/sdf

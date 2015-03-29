@@ -2,7 +2,7 @@
 You need a second hard disk to do the following.  
 We assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev/sdf1) and the second hard disk is named /dev/sdg (partition 1 is then /dev/sdg1).
 
-**Warning: this will permanently delete all the partitions on the primary disk and all the partitions+data on t*he second hard disk.*
+**Warning: this will permanently delete all the partitions on the primary disk and all the partitions+data on t*he second hard disk.**
 
 # Booting in rescue mode
 [See here to boot in rescue mode with an USB flash drive.](https://github.com/csileo/howto/wiki/Booting-in-rescue-mode-under-Linux-Debian-Wheezy)

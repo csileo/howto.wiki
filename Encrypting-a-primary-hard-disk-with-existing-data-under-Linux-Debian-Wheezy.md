@@ -10,7 +10,8 @@ We assume that the primary hard disk is named /dev/sdf (partition 1 is then /dev
 # Preparing the second hard disk
 ```
 (echo o; echo n; echo p; echo 1; echo; echo; echo w) | fdisk /dev/sdg
-cryptsetup --batch-mode -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdg1
+cryptsetup --batch-mode -h sha512 -c aes-cbc-plain -s 256 luksFormat\
+/dev/sdg1
 cryptsetup luksOpen /dev/sdg1 backup
 pv -tpreb /dev/zero | dd of=/dev/mapper/backup bs=128M
 mkfs.ext4 -L backup /dev/mapper/backup
@@ -35,10 +36,13 @@ If the data was unencrypted before, we apply `dd` after `fdisk`
 
 ```
 umount /mnt/sdf
-(echo o ; echo n ; echo p ; echo 1 ; echo ; echo +256M ; echo n ; echo p ; echo 2 ; echo ; echo +40G ; echo a ; echo 1 ; echo w) | fdisk /dev/sdf
+(echo o ; echo n ; echo p ; echo 1 ; echo ; echo +256M ;\
+echo n ; echo p ; echo 2 ; echo ; echo +40G ;\
+echo a ; echo 1 ; echo w) | fdisk /dev/sdf
 dd if=/dev/urandom of=/dev/sdf1 bs=128M
 mkfs.ext2 -L boot /dev/sdf1
-cryptsetup --batch-mode -h sha512 -c aes-cbc-plain -s 256 luksFormat /dev/sdf2
+cryptsetup --batch-mode -h sha512 -c aes-cbc-plain -s 256 luksFormat\
+/dev/sdf2
 cryptsetup luksOpen /dev/sdf2 computer
 pv -tpreb /dev/zero | dd of=/dev/mapper/computer bs=128M
 mkfs.ext4 -L computer /dev/mapper/computer
@@ -64,10 +68,13 @@ mount --bind /proc proc
 chroot .
 
 mv /etc/fstab /etc/fstab.bak
-echo "/dev/mapper/computer	/	ext4	noatime,relatime,barrier=0,commit=100,errors=remount-ro	0	2
-UUID=`blkid -s UUID -o value /dev/sdf1`	/boot	ext2	defaults	0	1" > /etc/fstab
+echo "/dev/mapper/computer	/	ext4	\
+noatime,relatime,barrier=0,commit=100,errors=remount-ro	0	2
+UUID=`blkid -s UUID -o value /dev/sdf1`	/boot	ext2	\
+defaults	0	1" > /etc/fstab
 mv /etc/crypttab /etc/crypttab.bak
-echo "computer UUID=`blkid -s UUID -o value /dev/sdf2`	none	luks" > /etc/crypttab
+echo "computer UUID=`blkid -s UUID -o value /dev/sdf2`	none	\
+luks" > /etc/crypttab
 
 echo "ehci_pci
 usbcore
@@ -104,16 +111,23 @@ sed -i 's/NO_START=1/NO_START=0/g' /etc/default/dropbear
 
 # add "pre-up ip addr flush dev eth0" in /etc/network/interfaces
 echo "export IP=`ifconfig | awk '/inet addr/{print substr($2,6)}'\
-| grep ^192`::192.168.1.1:255.255.255.0:`hostname`:eth0" > /etc/initramfs-tools/conf.d/network_config
+| grep ^192`::192.168.1.1:255.255.255.0:`hostname`:eth0"\
+> /etc/initramfs-tools/conf.d/network_config
 
-dpkg-divert --rename --divert /usr/share/initramfs-tools/dropbear.original /usr/share/initramfs-tools/scripts/init-premount/dropbear
-cp /usr/share/initramfs-tools/dropbear.original /usr/share/initramfs-tools/scripts/init-premount/dropbear
+dpkg-divert --rename --divert \
+/usr/share/initramfs-tools/dropbear.original\
+ /usr/share/initramfs-tools/scripts/init-premount/dropbear
+cp /usr/share/initramfs-tools/dropbear.original \
+/usr/share/initramfs-tools/scripts/init-premount/dropbear
 
-sed -i "s@^/sbin/dropbear@/sbin/dropbear -p `cat /etc/ssh/sshd_config | grep '^Port' | cut -d ' ' -f2`@g" /usr/share/initramfs-tools/scripts/init-premount/dropbear
+sed -i "s@^/sbin/dropbear@/sbin/dropbear -p \
+`cat /etc/ssh/sshd_config | grep '^Port' | cut -d ' ' -f2`@g" \
+/usr/share/initramfs-tools/scripts/init-premount/dropbear
 
 cd /etc/initramfs-tools/hooks
 
-wget --no-check-certificate https://projectgus.com/files/headless_cryptroot/mount_cryptroot
+wget --no-check-certificate \
+https://projectgus.com/files/headless_cryptroot/mount_cryptroot
 chmod u+x,g+x,o-r /etc/initramfs-tools/hooks/mount_cryptroot
 /usr/lib/dropbear/dropbearconvert openssh dropbear /etc/ssh/ssh_host_rsa_key /etc/dropbear/dropbear_rsa_host_key
 /usr/lib/dropbear/dropbearconvert openssh dropbear /etc/ssh/ssh_host_dsa_key /etc/dropbear/dropbear_dss_host_key

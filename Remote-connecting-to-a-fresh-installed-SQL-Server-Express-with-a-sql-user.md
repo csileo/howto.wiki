@@ -21,6 +21,7 @@
 1. Make sure that port: 1433 is enable on your VDS firewall (instructions for enabling firewall ports can be found here).
 1. Mixed mode authentication must also be enabled for remote connections (instructions for enabling firewall ports can be found here). 
 1. Make sure that the SQL Browser is enabled and running.  
+
 see http://support.webecs.com/kb/a868/how-do-i-configure-sql-server-express-to-allow-remote-tcp-ip-connections-on-port-1433.aspx
 
 # Allow the port in Windows Firewall
@@ -28,4 +29,5 @@ see http://support.webecs.com/kb/a868/how-do-i-configure-sql-server-express-to-a
 1. In the left pane, click Advanced settings.  Administrator permission required If you're prompted for an administrator password or confirmation, type the password or provide confirmation.
 1. In the Windows Firewall with Advanced Security dialog box, in the left pane, click Inbound Rules, and then, in the right pane, click New Rule.
 1. Follow the instructions in the New Inbound Rule wizard.
+
 see http://windows.microsoft.com/en-us/windows/open-port-windows-firewall#1TC=windows-7

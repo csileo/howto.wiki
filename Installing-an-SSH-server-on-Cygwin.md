@@ -1,1 +1,1 @@
-See http://techtorials.me/cygwin/sshd-configuration/ but, replace the second user 'sshd' by 'cyg_server' and without cyglsa-config
+See http://techtorials.me/cygwin/sshd-configuration/ but, replace the second user 'sshd' by 'sshd_server' and without cyglsa-config

@@ -30,4 +30,4 @@ see http://support.webecs.com/kb/a868/how-do-i-configure-sql-server-express-to-a
 1. In the Windows Firewall with Advanced Security dialog box, in the left pane, click Inbound Rules, and then, in the right pane, click New Rule.
 1. Follow the instructions in the New Inbound Rule wizard.
 
-see http://windows.microsoft.com/en-us/windows/open-port-windows-firewall#1TC=windows-7
+see https://social.technet.microsoft.com/Forums/office/en-US/982a0db5-9afa-4f97-8e11-a860cd66177c/how-do-i-configure-firewall-rule-to-open-a-specific-port?forum=w7itprosecurity
